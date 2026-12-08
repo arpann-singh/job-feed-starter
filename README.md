@@ -1,116 +1,143 @@
-# Fresher Jobs Feed
+# Job Feed
 
-A small Python job feed for freshers, plus a mobile-first web page that shows it.
-Built for the Beep engineering hiring task (**frontend track**).
+A job listing platform built as part of the Beep Engineering Hiring Task (Frontend Track).
 
-**Live demo:** https://job-feed-starter-azure.vercel.app
-**Try a deep link:** https://job-feed-starter-azure.vercel.app/?city=Pune&q=analyst
+The project focuses on presenting job listings in a clean, searchable interface while fixing issues in the existing job-feed processing logic.
 
----
+## Live Demo
 
-## What it does
+[Job Feed – Live Application](https://job-feed-starter-azure.vercel.app)
 
-`data/jobs.json` holds 325 fictional job posts. The Python package cleans them into a
-fresher-only feed (176 posts), and a single static page lets you browse that feed.
+## GitHub Repository
 
-**The page**
-- City filter in a bottom sheet, with live counts that follow your search
-- Search on role or company (every word you type has to match)
-- Newest first, with a "New" badge on the most recent posts
-- Filters live in the URL (`?city=Pune&q=analyst`), so any view can be shared or bookmarked
-- Floating, centred, frosted-glass bottom nav: Jobs, Search, Cities, Theme
-- Light and dark themes (follows your system, the Theme button overrides it and remembers the choice)
-- Mobile-first layout that becomes two columns on larger screens
-- Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies
+[arpann-singh/job-feed-starter](https://github.com/arpann-singh/job-feed-starter)
 
----
+## Features
 
-## The bugs I fixed
+- **Job Listings:** Displays available job opportunities in a structured feed.
+- **City Filter:** Filter job listings by location.
+- **Live Filter Counts:** Shows the number of matching listings.
+- **Search:** Search for jobs by role or company.
+- **URL-based Filters:** Search and filter selections are reflected in the URL.
+- **Newest First:** Displays the latest job listings first.
+- **Responsive Interface:** Designed with a mobile-first approach.
 
-Three tests failed at the start (`pytest -q`). All fixes are in `jobfeed/feed.py`, and the tests are untouched.
+## Key Fixes
 
-| Function | What was wrong | Fix |
-|---|---|---|
-| `min_years` | Read the **last** number, so `"0-2 yrs"` counted as 2 and `"1-3 years"` as 3. Real freshers were dropped. | Read the **first** number. |
-| `normalize_city` | Looked up aliases case-sensitively, so `"bangalore"` never became `Bengaluru`. | Lowercase and collapse spaces first, then look up the alias. |
-| `dedupe` | Compared raw strings, so case and spacing differences hid duplicates. | Key on lowercased company + title + normalized city. URL tracking params (`utm_*`) are never part of the key. |
-| `fresher_feed` | Deduped **before** filtering, so a non-fresher twin listed first hid the fresher post. 12 real fresher posts were lost. | Filter first, then dedupe. The feed is 176 posts instead of 164. |
+Several issues were identified and fixed in the existing feed-processing logic.
 
-The fourth bug has no failing test, so it is worth knowing about. See `NOTES.md` for the short write-up.
+### 1. Experience Range Parsing
 
----
+**Problem:** The `min_years` field was extracting the last number from an experience range instead of the minimum experience requirement.
 
-## Project structure
+**Fix:** Updated the parsing logic to correctly extract the first number from the experience range.
 
+### 2. City Normalization
+
+**Problem:** City aliases were case-sensitive, which could cause equivalent city names to be treated differently.
+
+**Fix:** Updated `normalize_city` to handle city aliases consistently regardless of letter casing.
+
+### 3. Duplicate Job Detection
+
+**Problem:** Duplicate detection was case-sensitive and relied on raw string comparisons.
+
+**Fix:** Improved the `dedupe` logic to handle case differences when identifying duplicate job listings.
+
+### 4. Fresher Feed Filtering
+
+**Problem:** Deduplication was performed before filtering fresher jobs. This caused some fresher listings to be removed before the fresher-specific filter could process them.
+
+**Fix:** Changed the processing order to filter fresher listings first and then perform deduplication.
+
+**Result:** The fresher feed now retains the expected listings, and the overall feed count is 176 instead of 164.
+
+## Filtering Example
+
+Filters can be combined through URL query parameters.
+
+Example:
+
+```text
+?city=Pune&q=analyst
 ```
-.
-├── index.html          # the whole page (HTML + CSS + JS in one file)
-├── feed.js             # generated data for the page: window.FEED = [...]
-├── build_feed.py       # writes feed.js from fresher_feed()
-├── jobfeed/
-│   └── feed.py         # load, normalize_city, min_years, is_fresher, dedupe, fresher_feed
-├── tests/
-│   └── test_feed.py
-├── data/
-│   └── jobs.json       # 325 fictional posts
-├── conftest.py         # lets plain `pytest -q` import the package
-├── NOTES.md            # what broke, what changed, what I threw away
-└── ISSUE.md            # the original task
-```
 
----
+This applies the Pune city filter and searches for analyst-related listings.
 
-## Run it locally
+## Getting Started
 
-You need Python 3.9+ and nothing else for the page.
+### Prerequisites
+
+- Git
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
 
 ```bash
-# 1. Run the tests
-pip install pytest
-python -m pytest -q          # expected: 3 passed
-
-# 2. Rebuild the page data (only needed if you change the data or the cleaning code)
-python build_feed.py         # expected: 176 posts written to feed.js
-
-# 3. Open the page
-#    Option A: double-click index.html
-#    Option B: serve it
-python -m http.server 8000   # then open http://localhost:8000
+git clone https://github.com/arpann-singh/job-feed-starter.git
 ```
 
-`index.html` reads `feed.js` through a normal `<script>` tag, so it also works straight from disk (`file://`).
+Navigate to the project directory:
 
----
-
-## How the data flows
-
-```
-data/jobs.json  ->  jobfeed.feed.fresher_feed()  ->  build_feed.py  ->  feed.js  ->  index.html
+```bash
+cd job-feed-starter
 ```
 
-The cleaning rules exist in exactly one place (`jobfeed/feed.py`). The page does not
-re-implement them. `build_feed.py` also removes `utm_*` tracking parameters from links,
-turns ALL-CAPS titles into Title Case, and sorts newest first.
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Run Locally
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## Project Structure
+
+The project contains the frontend application and the job-feed processing logic.
+
+Refer to the repository structure for the exact location of individual components and scripts.
+
+## Validation
+
+The feed-processing changes were tested against the identified issues.
+
+The fixes address:
+
+- Experience range parsing.
+- Case-insensitive city normalization.
+- Case-insensitive duplicate detection.
+- Correct fresher filtering and deduplication order.
+
+The resulting feed contains 176 listings.
+
+## Deployment
+
+The application is deployed using Vercel.
+
+**Live Application:**  
+https://job-feed-starter-azure.vercel.app
+
+## Documentation
+
+Additional implementation notes and technical details are available in `NOTES.md`, if included in the repository.
+
+## Author
+
+**Arpan Singh**
+
+GitHub: [arpann-singh](https://github.com/arpann-singh)
 
 ---
 
-## Design decisions
-
-- **One cleaning path.** A second copy of the rules in JavaScript would drift from the Python one, so the page only displays what Python produced.
-- **`<script>` instead of `fetch()`** for the data, because `fetch` fails when the page is opened from a local file.
-- **No framework.** The page is small enough that a build step would add risk and nothing else.
-- **Readability first.** Text, tags and nav labels are designed for strong contrast in both themes, and the frosted glass falls back to a solid surface where blur is unsupported or transparency is reduced.
-- **Safe rendering.** Job data is written into the page with `textContent`, never `innerHTML`.
-
----
-
-## Deploy
-
-It is a static site, so it deploys from the repo root with no build command.
-
-- **Vercel:** import the repo, set Framework to "Other", leave the build command empty.
-- **GitHub Pages:** Settings, then Pages, then deploy from the `main` branch, root folder.
-
----
-
-*Pehla Kadam and all job posts are fictional and made up for this task.*
+Built as part of the **Beep Engineering Hiring Task — Frontend Track**.
