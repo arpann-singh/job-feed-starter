@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBF8FF">
+  <title>Fresher jobs</title>
+  <script>
+    (function () {
+      var theme = "";
+      try {
+        theme = localStorage.getItem("theme") || "";
+      } catch (_) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", theme === "dark" ? "#121318" : "#FBF8FF");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root,
+    [data-theme="light"] {
+      --md-sys-color-surface: #FBF8FF;
+      --md-sys-color-surface-container: #F2EFF9;
+      --md-sys-color-surface-container-high: #ECE8F4;
+      --md-sys-color-on-surface: #1B1B21;
+      --md-sys-color-on-surface-variant: #454652;
+      --md-sys-color-outline: #757684;
+      --md-sys-color-outline-variant: #C5C5D4;
+      --md-sys-color-primary: #4347BB;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #E0E0FF;
+      --md-sys-color-on-primary-container: #12146E;
+      --md-sys-color-secondary-container: #E1E0F9;
+      --md-sys-color-on-secondary-container: #191A2E;
+      --md-sys-color-tertiary-container: #FFD8EE;
+      --md-sys-color-on-tertiary-container: #3A072B;
+
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-outline: rgba(0, 0, 0, 0.08);
+      --glass-shadow: 0 8px 28px rgba(27, 27, 33, 0.10), 0 2px 8px rgba(27, 27, 33, 0.06);
+      --scrim-bg: rgba(27, 27, 33, 0.36);
+      --aurora-1: rgba(75, 79, 196, 0.12);
+      --aurora-2: rgba(146, 72, 138, 0.11);
+      --aurora-3: rgba(92, 112, 224, 0.10);
+      --spotlight-color: rgba(67, 71, 187, 0.09);
+      --shimmer-base: #ECE8F4;
+      --shimmer-hi: #F7F4FD;
+    }
+
+    [data-theme="dark"] {
+      --md-sys-color-surface: #121318;
+      --md-sys-color-surface-container: #1B1C23;
+      --md-sys-color-surface-container-high: #252630;
+      --md-sys-color-on-surface: #E4E1E9;
+      --md-sys-color-on-surface-variant: #CECEDE;
+      --md-sys-color-outline: #8F909E;
+      --md-sys-color-outline-variant: #454652;
+      --md-sys-color-primary: #BEC2FF;
+      --md-sys-color-on-primary: #181C8C;
+      --md-sys-color-primary-container: #2D31A1;
+      --md-sys-color-on-primary-container: #E0E0FF;
+      --md-sys-color-secondary-container: #3F4159;
+      --md-sys-color-on-secondary-container: #E1E0F9;
+      --md-sys-color-tertiary-container: #5B294E;
+      --md-sys-color-on-tertiary-container: #FFD8EE;
+
+      --glass-bg: rgba(30, 31, 40, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-outline: rgba(0, 0, 0, 0.28);
+      --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.24);
+      --scrim-bg: rgba(0, 0, 0, 0.56);
+      --aurora-1: rgba(190, 194, 255, 0.12);
+      --aurora-2: rgba(239, 184, 224, 0.10);
+      --aurora-3: rgba(128, 134, 245, 0.10);
+      --spotlight-color: rgba(190, 194, 255, 0.11);
+      --shimmer-base: #22232D;
+      --shimmer-hi: #2E303E;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 20px;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 60;
+      background: var(--md-sys-color-primary);
+      transform-origin: 0 50%;
+      transform: scaleX(var(--scroll-progress, 0));
+      pointer-events: none;
+    }
+
+    /* Aurora background */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+    }
+
+    .aurora-blob--1 {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      left: -80px;
+      background: var(--aurora-1);
+    }
+
+    .aurora-blob--2 {
+      width: 380px;
+      height: 380px;
+      top: 24%;
+      right: -110px;
+      background: var(--aurora-2);
+    }
+
+    .aurora-blob--3 {
+      width: 360px;
+      height: 360px;
+      bottom: -100px;
+      left: 20%;
+      background: var(--aurora-3);
+    }
+
+    /* Frosted glass surface */
+    .glass {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 0 0 1px var(--glass-outline), var(--glass-shadow);
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      .glass {
+        background: var(--md-sys-color-surface-container-high);
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .glass {
+        background: var(--md-sys-color-surface-container-high);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+
+    /* State layer & ripple host */
+    .interactive {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interactive::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: currentColor;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .interactive:hover::before {
+      opacity: 0.08;
+    }
+
+    .interactive:focus-visible::before,
+    .interactive:active::before {
+      opacity: 0.10;
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0;
+      transform: scale(0);
+      pointer-events: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Sticky frosted top area */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+      box-shadow: 0 1px 0 var(--md-sys-color-outline-variant);
+      --collapse: 0;
+    }
+
+    .top-inner,
+    .main-content {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .top-inner {
+      padding-top: 14px;
+      padding-bottom: 12px;
+    }
+
+    .page-header {
+      margin-bottom: 10px;
+    }
+
+    .headline-small {
+      margin: 0;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      transform-origin: 0 50%;
+      transform: scale(calc(1 - var(--collapse) * 0.14));
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--md-sys-color-on-surface-variant);
+      opacity: calc(1 - var(--collapse));
+      transform: translateY(calc(var(--collapse) * -4px));
+    }
+
+    /* Material 3 pill search bar */
+    .search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      border-radius: 999px;
+      background: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline);
+      transform: translateY(calc(var(--collapse) * -10px));
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px rgba(67, 71, 187, 0.18);
+    }
+
+    [data-theme="dark"] .search-bar:focus-within {
+      box-shadow: 0 0 0 3px rgba(190, 194, 255, 0.22);
+    }
+
+    .search-leading {
+      position: absolute;
+      left: 14px;
+      display: inline-flex;
+      color: var(--md-sys-color-on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 48px 10px 44px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font: inherit;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .search-input::placeholder {
+      color: var(--md-sys-color-on-surface-variant);
+      opacity: 1;
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-input:focus-visible {
+      outline: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 4px;
+      min-width: 40px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .clear-btn[hidden] {
+      display: inline-flex;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.72);
+    }
+
+    /* Dismissible filter chips row */
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      transform: translateY(calc(var(--collapse) * -10px));
+    }
+
+    .active-filters[hidden] {
+      display: none;
+    }
+
+    .filter-chip {
+      min-height: 40px;
+      padding: 6px 12px 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 999px;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font: inherit;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Main list area */
+    .main-content {
+      padding-top: 14px;
+      padding-bottom: calc(64px + 32px + env(safe-area-inset-bottom));
+    }
+
+    .status-line {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feed {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .card-company {
+      margin: 0;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    mark.hl {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-radius: 4px;
+      padding: 0 3px;
+      font-weight: 500;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 28px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+    }
+
+    .tag-city {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .tag-exp {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .tag-new {
+      flex-shrink: 0;
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .posted-date {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .tonal-btn {
+      min-height: 40px;
+      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      text-decoration: none;
+      font: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Skeleton placeholder cards */
+    .skeleton-card {
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skeleton-bar {
+      border-radius: 999px;
+      background: var(--shimmer-base);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skeleton-bar--title {
+      width: 68%;
+      height: 20px;
+    }
+
+    .skeleton-bar--sub {
+      width: 42%;
+      height: 16px;
+    }
+
+    .skeleton-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .skeleton-bar--pill {
+      width: 84px;
+      height: 28px;
+    }
+
+    /* Empty / error state */
+    .empty-state {
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 20px;
+      padding: 32px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-icon {
+      color: var(--md-sys-color-on-surface-variant);
+      display: inline-flex;
+    }
+
+    .empty-msg {
+      margin: 0;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+    }
+
+    /* Floating frosted-glass bottom nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 30;
+      width: fit-content;
+      max-width: min(360px, calc(100vw - 32px));
+      height: 64px;
+      padding: 0 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-indicator {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--md-sys-color-secondary-container);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 1;
+      min-width: 64px;
+      min-height: 48px;
+      padding: 4px 6px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .nav-icon-pill {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .nav-btn[aria-current="page"] .nav-icon-pill,
+    .nav-btn[aria-expanded="true"] .nav-icon-pill {
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .nav-label {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 3px;
+      right: 11px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--md-sys-color-primary);
+    }
+
+    .nav-badge[hidden] {
+      display: none;
+    }
+
+    /* Modal bottom sheet */
+    .sheet-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: var(--scrim-bg);
+    }
+
+    .sheet-scrim[hidden] {
+      display: none;
+    }
+
+    .city-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      max-height: 78vh;
+      border-radius: 28px 28px 0 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .city-sheet[hidden] {
+      display: none;
+    }
+
+    .sheet-drag-zone {
+      padding: 12px 8px 8px;
+      touch-action: none;
+      cursor: grab;
+      flex-shrink: 0;
+    }
+
+    .sheet-drag-zone:active {
+      cursor: grabbing;
+    }
+
+    .sheet-handle {
+      width: 32px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--md-sys-color-outline);
+      margin: 0 auto 12px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .sheet-list {
+      list-style: none;
+      margin: 0;
+      padding: 4px 0 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sheet-option {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sheet-option[aria-selected="true"] {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-weight: 500;
+    }
+
+    .sheet-option-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-option[aria-selected="true"] .sheet-option-meta {
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    /* Desktop / tablet refinements */
+    @media (min-width: 721px) {
+      .city-sheet {
+        left: 50%;
+        right: auto;
+        top: 50%;
+        bottom: auto;
+        transform: translate(-50%, -50%);
+        width: min(420px, calc(100vw - 48px));
+        max-height: 75vh;
+        border-radius: 28px;
+        padding: 12px 20px 20px;
+      }
+
+      .sheet-handle {
+        display: none;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .top-inner,
+      .main-content {
+        max-width: 920px;
+      }
+
+      .feed {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* All motion strictly gated on prefers-reduced-motion: no-preference */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes aurora-drift-1 {
+        0% { transform: translate3d(0, 0, 0) scale(1); }
+        100% { transform: translate3d(48px, 36px, 0) scale(1.08); }
+      }
+
+      @keyframes aurora-drift-2 {
+        0% { transform: translate3d(0, 0, 0) scale(1); }
+        100% { transform: translate3d(-44px, 28px, 0) scale(1.06); }
+      }
+
+      @keyframes aurora-drift-3 {
+        0% { transform: translate3d(0, 0, 0) scale(1); }
+        100% { transform: translate3d(32px, -36px, 0) scale(1.05); }
+      }
+
+      @keyframes shimmer-sweep {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+
+      @keyframes ripple-expand {
+        0% { transform: scale(0); opacity: 0.22; }
+        100% { transform: scale(1); opacity: 0; }
+      }
+
+      @keyframes icon-pop {
+        0% { transform: scale(1); }
+        45% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes dot-pop {
+        0% { transform: scale(0); }
+        70% { transform: scale(1.25); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes float-y {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+
+      @keyframes sheet-row-in {
+        0% { opacity: 0; transform: translateY(8px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+
+      .aurora-blob--1 {
+        animation: aurora-drift-1 34s ease-in-out infinite alternate;
+      }
+
+      .aurora-blob--2 {
+        animation: aurora-drift-2 38s ease-in-out infinite alternate;
+      }
+
+      .aurora-blob--3 {
+        animation: aurora-drift-3 42s ease-in-out infinite alternate;
+      }
+
+      .skeleton-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, var(--shimmer-hi), transparent);
+        animation: shimmer-sweep 1.1s cubic-bezier(0.2, 0, 0, 1) infinite;
+      }
+
+      .interactive::before,
+      .search-bar,
+      .clear-btn {
+        transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1),
+                    transform 180ms cubic-bezier(0.2, 0, 0, 1),
+                    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
+                    border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .ripple {
+        animation: ripple-expand 420ms cubic-bezier(0.2, 0, 0, 1) forwards;
+      }
+
+      .card--pending {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      .card--visible {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 320ms cubic-bezier(0.2, 0, 0, 1),
+                    transform 320ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .nav-indicator {
+        transition: transform 350ms cubic-bezier(0.34, 1.35, 0.64, 1),
+                    width 250ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .nav-btn--pop svg {
+        animation: icon-pop 300ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .nav-badge--pop {
+        animation: dot-pop 280ms cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+
+      .bottom-nav {
+        transition: transform 280ms cubic-bezier(0.2, 0, 0, 1),
+                    opacity 220ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .bottom-nav--hidden {
+        transform: translate(-50%, calc(100% + 28px));
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .sheet-scrim {
+        transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .sheet-scrim--entering {
+        opacity: 0;
+      }
+
+      .city-sheet {
+        transition: transform 360ms cubic-bezier(0.22, 1.15, 0.36, 1),
+                    opacity 240ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .city-sheet--entering {
+        transform: translateY(100%);
+      }
+
+      @media (min-width: 721px) {
+        .city-sheet--entering {
+          transform: translate(-50%, -44%) scale(0.96);
+          opacity: 0;
+        }
+      }
+
+      .sheet-option--stagger {
+        opacity: 0;
+        animation: sheet-row-in 240ms cubic-bezier(0.2, 0, 0, 1) forwards;
+      }
+
+      .empty-icon {
+        animation: float-y 3s ease-in-out infinite;
+      }
+
+      /* Spotlight + subtle 3D tilt on fine pointer devices */
+      @media (hover: hover) and (pointer: fine) {
+        .card {
+          transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+          transition: transform 220ms cubic-bezier(0.2, 0, 0, 1),
+                      opacity 320ms cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .card::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          opacity: 0;
+          background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), var(--spotlight-color), transparent 70%);
+          transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .card:hover::after {
+          opacity: 1;
+        }
+      }
+
+      /* Touch press scale */
+      @media (hover: none), (pointer: coarse) {
+        .card:active {
+          transform: scale(0.985);
+          transition: transform 140ms cubic-bezier(0.2, 0, 0, 1);
+        }
+      }
+
+      /* View Transitions circular theme reveal */
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+
+      ::view-transition-new(root) {
+        z-index: 9999;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .theme-fade {
+        transition: background-color 100ms linear, color 100ms linear;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-blob aurora-blob--1"></div>
+    <div class="aurora-blob aurora-blob--2"></div>
+    <div class="aurora-blob aurora-blob--3"></div>
+  </div>
+
+  <div class="top-bar glass" id="top-bar">
+    <div class="top-inner">
+      <header class="page-header">
+        <h1 class="headline-small">Fresher jobs</h1>
+        <p class="subtitle">Entry-level &amp; 0–1 year openings, deduplicated and sorted newest first.</p>
+      </header>
+
+      <div class="search-bar">
+        <span class="search-leading" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <label class="sr-only" for="search-input">Search role or company</label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="Search role or company"
+          aria-label="Search role or company"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button
+          id="clear-search"
+          class="clear-btn interactive"
+          type="button"
+          aria-label="Clear search"
+          hidden
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="active-filters" class="active-filters" hidden></div>
+    </div>
+  </div>
+
+  <main class="main-content" id="main-content">
+    <p id="status" class="status-line" aria-hidden="true"></p>
+    <p id="status-sr" class="sr-only" role="status" aria-live="polite"></p>
+    <ul id="feed" class="feed"></ul>
+    <section id="empty-state" class="empty-state" hidden>
+      <span class="empty-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+        </svg>
+      </span>
+      <p id="empty-msg" class="empty-msg">No fresher posts match these filters</p>
+      <button id="clear-filters" class="tonal-btn interactive" type="button">Clear filters</button>
+    </section>
+  </main>
+
+  <nav id="bottom-nav" class="bottom-nav glass" aria-label="Primary">
+    <div id="nav-indicator" class="nav-indicator" aria-hidden="true"></div>
+
+    <button id="nav-jobs" class="nav-btn interactive" type="button" aria-current="page">
+      <span class="nav-icon-pill" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+        </svg>
+      </span>
+      <span class="nav-label">Jobs</span>
+    </button>
+
+    <button id="nav-search" class="nav-btn interactive" type="button">
+      <span class="nav-icon-pill" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <span class="nav-label">Search</span>
+    </button>
+
+    <button id="nav-cities" class="nav-btn interactive" type="button" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">
+      <span class="nav-icon-pill" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path>
+          <circle cx="12" cy="10" r="2.2"></circle>
+        </svg>
+        <span id="city-badge" class="nav-badge" hidden></span>
+      </span>
+      <span class="nav-label">Cities</span>
+    </button>
+
+    <button id="nav-theme" class="nav-btn interactive" type="button" aria-pressed="false">
+      <span id="theme-icon-wrap" class="nav-icon-pill" aria-hidden="true"></span>
+      <span class="nav-label">Theme</span>
+    </button>
+  </nav>
+
+  <div id="sheet-scrim" class="sheet-scrim" hidden></div>
+  <div id="city-sheet" class="city-sheet glass" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div id="sheet-drag-zone" class="sheet-drag-zone">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h2 id="sheet-title" class="sheet-title">Filter by city</h2>
+    </div>
+    <ul id="city-options" class="sheet-list"></ul>
+  </div>
+
+  <script src="feed.js"></script>
+  <script>
+    (function () {
+      const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      const isReducedMotion = () => Boolean(motionQuery && motionQuery.matches);
+
+      const hasFeed = Array.isArray(window.FEED) && window.FEED.length > 0;
+      const jobs = hasFeed ? window.FEED : [];
+      const cities = Array.from(new Set(jobs.map((j) => j.city))).sort((a, b) => a.localeCompare(b));
+      const cityByLower = new Map(cities.map((c) => [c.toLowerCase(), c]));
+
+      // Compute newest posted_on in data for "New" badge (within 3 days of newest)
+      let newestMs = 0;
+      if (hasFeed) {
+        for (const j of jobs) {
+          const t = Date.parse(j.posted_on + "T00:00:00Z");
+          if (!Number.isNaN(t) && t > newestMs) newestMs = t;
+        }
+      }
+      const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+      function isNewPost(postedOn) {
+        if (!newestMs || !postedOn) return false;
+        const t = Date.parse(postedOn + "T00:00:00Z");
+        return !Number.isNaN(t) && (newestMs - t) <= THREE_DAYS_MS;
+      }
+
+      const topBar = document.getElementById("top-bar");
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search");
+      const activeFiltersEl = document.getElementById("active-filters");
+      const statusEl = document.getElementById("status");
+      const statusSrEl = document.getElementById("status-sr");
+      const feedEl = document.getElementById("feed");
+      const emptyEl = document.getElementById("empty-state");
+      const emptyMsgEl = document.getElementById("empty-msg");
+      const clearFiltersBtn = document.getElementById("clear-filters");
+
+      const bottomNav = document.getElementById("bottom-nav");
+      const navIndicator = document.getElementById("nav-indicator");
+      const navJobsBtn = document.getElementById("nav-jobs");
+      const navSearchBtn = document.getElementById("nav-search");
+      const navCitiesBtn = document.getElementById("nav-cities");
+      const navThemeBtn = document.getElementById("nav-theme");
+      const themeIconWrap = document.getElementById("theme-icon-wrap");
+      const cityBadge = document.getElementById("city-badge");
+
+      const sheetScrim = document.getElementById("sheet-scrim");
+      const citySheet = document.getElementById("city-sheet");
+      const sheetDragZone = document.getElementById("sheet-drag-zone");
+      const cityOptionsEl = document.getElementById("city-options");
+
+      let selectedCity = "";
+      let searchQuery = "";
+      let debounceTimer = null;
+      let lastSearchMatches = jobs;
+      let activeNavBtn = navJobsBtn;
+      let displayedCount = null;
+      let countAnimId = 0;
+
+      function haptic() {
+        if (isReducedMotion()) return;
+        if (typeof navigator.vibrate === "function") {
+          try { navigator.vibrate(8); } catch (_) {}
+        }
+      }
+
+      function createSvg(width, height, children) {
+        const svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("width", String(width));
+        svg.setAttribute("height", String(height));
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        for (const [tag, attrs] of children) {
+          const el = document.createElementNS(SVG_NS, tag);
+          for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, v);
+          }
+          svg.append(el);
+        }
+        return svg;
+      }
+
+      function createCloseIcon() {
+        return createSvg(16, 16, [
+          ["line", { x1: "18", y1: "6", x2: "6", y2: "18" }],
+          ["line", { x1: "6", y1: "6", x2: "18", y2: "18" }]
+        ]);
+      }
+
+      function createCheckIcon() {
+        return createSvg(18, 18, [
+          ["polyline", { points: "20 6 9 17 4 12" }]
+        ]);
+      }
+
+      function createBoltIcon() {
+        return createSvg(13, 13, [
+          ["polygon", { points: "13 2 3 14 12 14 11 22 21 10 12 10 13 2" }]
+        ]);
+      }
+
+      function createNorthEastIcon() {
+        return createSvg(15, 15, [
+          ["line", { x1: "7", y1: "17", x2: "17", y2: "7" }],
+          ["polyline", { points: "7 7 17 7 17 17" }]
+        ]);
+      }
+
+      function createThemeIcon(theme) {
+        if (theme === "dark") {
+          return createSvg(22, 22, [
+            ["circle", { cx: "12", cy: "12", r: "4" }],
+            ["line", { x1: "12", y1: "2", x2: "12", y2: "4" }],
+            ["line", { x1: "12", y1: "20", x2: "12", y2: "22" }],
+            ["line", { x1: "4.93", y1: "4.93", x2: "6.34", y2: "6.34" }],
+            ["line", { x1: "17.66", y1: "17.66", x2: "19.07", y2: "19.07" }],
+            ["line", { x1: "2", y1: "12", x2: "4", y2: "12" }],
+            ["line", { x1: "20", y1: "12", x2: "22", y2: "12" }],
+            ["line", { x1: "6.34", y1: "17.66", x2: "4.93", y2: "19.07" }],
+            ["line", { x1: "19.07", y1: "4.93", x2: "17.66", y2: "6.34" }]
+          ]);
+        }
+        return createSvg(22, 22, [
+          ["path", { d: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" }]
+        ]);
+      }
+
+      // Material ripple on interactive elements
+      document.addEventListener("pointerdown", (e) => {
+        if (isReducedMotion()) return;
+        const host = e.target.closest(".interactive");
+        if (!host) return;
+        const rect = host.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 2.1;
+        const x = (e.clientX ? e.clientX - rect.left : rect.width / 2) - size / 2;
+        const y = (e.clientY ? e.clientY - rect.top : rect.height / 2) - size / 2;
+        const ripple = document.createElement("span");
+        ripple.className = "ripple";
+        ripple.style.width = size + "px";
+        ripple.style.height = size + "px";
+        ripple.style.left = x + "px";
+        ripple.style.top = y + "px";
+        host.append(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+      });
+
+      // Nav liquid indicator + pop
+      function positionNavIndicator(btn) {
+        activeNavBtn = btn;
+        const pill = btn.querySelector(".nav-icon-pill");
+        if (!pill) return;
+        const navRect = bottomNav.getBoundingClientRect();
+        const pillRect = pill.getBoundingClientRect();
+        const x = pillRect.left - navRect.left;
+        navIndicator.style.width = pillRect.width + "px";
+        navIndicator.style.transform = "translateX(" + x + "px)";
+      }
+
+      function popNavIcon(btn) {
+        if (isReducedMotion()) return;
+        btn.classList.remove("nav-btn--pop");
+        void btn.offsetWidth;
+        btn.classList.add("nav-btn--pop");
+        btn.addEventListener("animationend", () => btn.classList.remove("nav-btn--pop"), { once: true });
+      }
+
+      function applyTheme(theme, persist) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute("content", theme === "dark" ? "#121318" : "#FBF8FF");
+        }
+        if (persist) {
+          try { localStorage.setItem("theme", theme); } catch (_) {}
+        }
+        themeIconWrap.replaceChildren(createThemeIcon(theme));
+        navThemeBtn.setAttribute("aria-pressed", String(theme === "dark"));
+        navThemeBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      }
+
+      function toggleThemeWithReveal() {
+        haptic();
+        popNavIcon(navThemeBtn);
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = current === "dark" ? "light" : "dark";
+
+        if (isReducedMotion() || typeof document.startViewTransition !== "function") {
+          document.body.classList.add("theme-fade");
+          applyTheme(next, true);
+          return;
+        }
+
+        const rect = navThemeBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const maxR = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+
+        const vt = document.startViewTransition(() => applyTheme(next, true));
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                "circle(0px at " + cx + "px " + cy + "px)",
+                "circle(" + maxR + "px at " + cx + "px " + cy + "px)"
+              ]
+            },
+            {
+              duration: 380,
+              easing: "cubic-bezier(0.2, 0, 0, 1)",
+              pseudoElement: "::view-transition-new(root)"
+            }
+          );
+        }).catch(() => {});
+      }
+
+      function formatPostedDate(isoDate) {
+        const parts = String(isoDate || "").split("-");
+        if (parts.length !== 3) return isoDate || "";
+        const monthName = MONTHS[Number(parts[1]) - 1];
+        const day = Number(parts[2]);
+        if (!monthName || !day) return isoDate;
+        return "Posted " + day + " " + monthName;
+      }
+
+      function tokenize(query) {
+        return query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      }
+
+      function matchesWords(job, words) {
+        if (words.length === 0) return true;
+        const haystack = (job.title + " " + job.company).toLowerCase();
+        return words.every((w) => haystack.includes(w));
+      }
+
+      // Highlight matched words with <mark> using DOM nodes only
+      function appendHighlighted(parent, text, words) {
+        if (!words || words.length === 0) {
+          parent.textContent = text;
+          return;
+        }
+        const escaped = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        const regex = new RegExp("(" + escaped.join("|") + ")", "gi");
+        let lastIdx = 0;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            parent.append(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const mark = document.createElement("mark");
+          mark.className = "hl";
+          mark.textContent = match[0];
+          parent.append(mark);
+          lastIdx = regex.lastIndex;
+          if (match[0].length === 0) break;
+        }
+        if (lastIdx < text.length) {
+          parent.append(document.createTextNode(text.slice(lastIdx)));
+        }
+      }
+
+      function syncUrl() {
+        const params = new URLSearchParams();
+        if (selectedCity) params.set("city", selectedCity);
+        const trimmed = searchQuery.trim();
+        if (trimmed) params.set("q", trimmed);
+        const qs = params.toString();
+        const next = qs
+          ? window.location.pathname + "?" + qs + window.location.hash
+          : window.location.pathname + window.location.hash;
+        try { window.history.replaceState(null, "", next); } catch (_) {}
+      }
+
+      function readUrlState() {
+        const params = new URLSearchParams(window.location.search);
+        const rawCity = (params.get("city") || "").trim().toLowerCase();
+        selectedCity = cityByLower.get(rawCity) || "";
+        searchQuery = params.get("q") || "";
+        searchInput.value = searchQuery;
+        clearSearchBtn.hidden = searchQuery.length === 0;
+      }
+
+      // IntersectionObserver for staggered card entrance
+      let batchCounter = 0;
+      const cardObserver = window.IntersectionObserver
+        ? new IntersectionObserver((entries) => {
+            let localIdx = 0;
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const card = entry.target;
+              cardObserver.unobserve(card);
+              if (!isReducedMotion()) {
+                const delay = Math.min(localIdx, 7) * 40;
+                card.style.willChange = "transform, opacity";
+                card.style.transitionDelay = delay + "ms";
+                card.addEventListener("transitionend", () => {
+                  card.style.transitionDelay = "";
+                  card.style.willChange = "";
+                }, { once: true });
+                localIdx++;
+              }
+              card.classList.remove("card--pending");
+              card.classList.add("card--visible");
+            }
+          }, { threshold: 0.04 })
+        : null;
+
+      // Spotlight + subtle 3D tilt on fine pointer devices
+      const canSpotlight = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      let activeCard = null;
+      let pointerRaf = 0;
+      let lastPointerEvent = null;
+
+      if (canSpotlight) {
+        feedEl.addEventListener("pointermove", (e) => {
+          if (isReducedMotion()) return;
+          const card = e.target.closest(".card");
+          if (!card) return;
+          lastPointerEvent = e;
+          activeCard = card;
+          if (!pointerRaf) {
+            pointerRaf = requestAnimationFrame(() => {
+              pointerRaf = 0;
+              if (!activeCard || !lastPointerEvent) return;
+              const rect = activeCard.getBoundingClientRect();
+              const x = lastPointerEvent.clientX - rect.left;
+              const y = lastPointerEvent.clientY - rect.top;
+              const rx = ((y / rect.height) - 0.5) * -4.5;
+              const ry = ((x / rect.width) - 0.5) * 4.5;
+              activeCard.style.setProperty("--x", x.toFixed(1) + "px");
+              activeCard.style.setProperty("--y", y.toFixed(1) + "px");
+              activeCard.style.setProperty("--rx", rx.toFixed(2) + "deg");
+              activeCard.style.setProperty("--ry", ry.toFixed(2) + "deg");
+            });
+          }
+        });
+
+        feedEl.addEventListener("pointerout", (e) => {
+          const card = e.target.closest(".card");
+          if (card && !card.contains(e.relatedTarget)) {
+            card.style.setProperty("--rx", "0deg");
+            card.style.setProperty("--ry", "0deg");
+          }
+        });
+      }
+
+      function createCard(job, words) {
+        const li = document.createElement("li");
+        li.className = isReducedMotion() ? "card card--visible" : "card card--pending";
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "card-title-row";
+
+        const title = document.createElement("h2");
+        title.className = "card-title";
+        appendHighlighted(title, job.title, words);
+        titleRow.append(title);
+
+        if (isNewPost(job.posted_on)) {
+          const newPill = document.createElement("span");
+          newPill.className = "pill-tag tag-new";
+          newPill.append(createBoltIcon(), document.createTextNode("New"));
+          titleRow.append(newPill);
+        }
+
+        const company = document.createElement("p");
+        company.className = "card-company";
+        appendHighlighted(company, job.company, words);
+
+        head.append(titleRow, company);
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "meta-row";
+
+        const cityTag = document.createElement("span");
+        cityTag.className = "pill-tag tag-city";
+        cityTag.textContent = job.city;
+
+        const expTag = document.createElement("span");
+        expTag.className = "pill-tag tag-exp";
+        expTag.textContent = job.experience;
+
+        metaRow.append(cityTag, expTag);
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "posted-date";
+        dateSpan.textContent = formatPostedDate(job.posted_on);
+
+        const link = document.createElement("a");
+        link.className = "tonal-btn interactive";
+        link.href = job.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", "View " + job.title + " at " + job.company);
+        link.append(document.createTextNode("View job"), createNorthEastIcon());
+
+        footer.append(dateSpan, link);
+        li.append(head, metaRow, footer);
+        return li;
+      }
+
+      function renderFilterChip() {
+        if (!selectedCity) {
+          activeFiltersEl.hidden = true;
+          activeFiltersEl.replaceChildren();
+          cityBadge.hidden = true;
+          cityBadge.classList.remove("nav-badge--pop");
+          navCitiesBtn.setAttribute("aria-pressed", "false");
+          return;
+        }
+        const wasHidden = cityBadge.hidden;
+        cityBadge.hidden = false;
+        if (wasHidden && !isReducedMotion()) {
+          cityBadge.classList.remove("nav-badge--pop");
+          void cityBadge.offsetWidth;
+          cityBadge.classList.add("nav-badge--pop");
+        }
+        navCitiesBtn.setAttribute("aria-pressed", "true");
+
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "filter-chip interactive";
+        chip.setAttribute("aria-label", "Remove " + selectedCity + " filter");
+
+        const label = document.createElement("span");
+        label.textContent = selectedCity;
+        chip.append(label, createCloseIcon());
+
+        chip.addEventListener("click", () => {
+          haptic();
+          selectedCity = "";
+          syncUrl();
+          render();
+        });
+
+        activeFiltersEl.replaceChildren(chip);
+        activeFiltersEl.hidden = false;
+      }
+
+      function formatStatusSuffix(count) {
+        const noun = count === 1 ? "fresher post" : "fresher posts";
+        let suffix = " " + noun;
+        if (selectedCity) suffix += " in " + selectedCity;
+        const trimmed = searchQuery.trim();
+        if (trimmed) suffix += ' for "' + trimmed + '"';
+        return suffix;
+      }
+
+      function updateStatus(targetCount) {
+        if (!hasFeed) {
+          statusEl.textContent = "0 fresher posts";
+          statusSrEl.textContent = "0 fresher posts";
+          return;
+        }
+        const suffix = formatStatusSuffix(targetCount);
+        statusSrEl.textContent = targetCount + suffix;
+
+        cancelAnimationFrame(countAnimId);
+        if (isReducedMotion() || displayedCount === null || displayedCount === targetCount) {
+          displayedCount = targetCount;
+          statusEl.textContent = targetCount + suffix;
+          return;
+        }
+
+        const startCount = displayedCount;
+        const startTime = performance.now();
+        const duration = 280;
+
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = Math.round(startCount + (targetCount - startCount) * eased);
+          statusEl.textContent = val + formatStatusSuffix(val);
+          if (t < 1) {
+            countAnimId = requestAnimationFrame(tick);
+          } else {
+            displayedCount = targetCount;
+            statusEl.textContent = targetCount + suffix;
+          }
+        }
+        countAnimId = requestAnimationFrame(tick);
+      }
+
+      function renderSheetOptions() {
+        const cityCounts = new Map();
+        for (const c of cities) cityCounts.set(c, 0);
+        for (const j of lastSearchMatches) {
+          cityCounts.set(j.city, (cityCounts.get(j.city) || 0) + 1);
+        }
+
+        const frag = document.createDocumentFragment();
+        const items = [{ label: "All cities", value: "", count: lastSearchMatches.length }];
+        for (const c of cities) {
+          items.push({ label: c, value: c, count: cityCounts.get(c) || 0 });
+        }
+
+        items.forEach((item, idx) => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sheet-option interactive";
+          if (!isReducedMotion()) {
+            btn.classList.add("sheet-option--stagger");
+            btn.style.animationDelay = Math.min(idx, 10) * 25 + "ms";
+          }
+          const isSelected = selectedCity === item.value;
+          btn.setAttribute("aria-selected", String(isSelected));
+
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = item.label;
+
+          const metaSpan = document.createElement("span");
+          metaSpan.className = "sheet-option-meta";
+
+          const countSpan = document.createElement("span");
+          countSpan.textContent = String(item.count);
+          metaSpan.append(countSpan);
+          if (isSelected) {
+            metaSpan.append(createCheckIcon());
+          }
+
+          btn.append(nameSpan, metaSpan);
+          btn.addEventListener("click", () => {
+            haptic();
+            selectedCity = item.value === "" ? "" : (selectedCity === item.value ? "" : item.value);
+            syncUrl();
+            render();
+            closeSheet(true);
+          });
+
+          li.append(btn);
+          frag.append(li);
+        });
+        cityOptionsEl.replaceChildren(frag);
+      }
+
+      function openSheet() {
+        haptic();
+        popNavIcon(navCitiesBtn);
+        renderSheetOptions();
+        citySheet.style.transform = "";
+        sheetScrim.hidden = false;
+        citySheet.hidden = false;
+        navCitiesBtn.setAttribute("aria-expanded", "true");
+        navJobsBtn.removeAttribute("aria-current");
+        positionNavIndicator(navCitiesBtn);
+        bottomNav.classList.remove("bottom-nav--hidden");
+
+        if (!isReducedMotion()) {
+          sheetScrim.classList.add("sheet-scrim--entering");
+          citySheet.classList.add("city-sheet--entering");
+          requestAnimationFrame(() => {
+            sheetScrim.classList.remove("sheet-scrim--entering");
+            citySheet.classList.remove("city-sheet--entering");
+          });
+        }
+
+        const selectedBtn = citySheet.querySelector('.sheet-option[aria-selected="true"]')
+          || citySheet.querySelector(".sheet-option");
+        if (selectedBtn) selectedBtn.focus();
+      }
+
+      function closeSheet(restoreFocus = true) {
+        if (citySheet.hidden) return;
+        citySheet.style.transform = "";
+        citySheet.hidden = true;
+        sheetScrim.hidden = true;
+        navCitiesBtn.setAttribute("aria-expanded", "false");
+        navJobsBtn.setAttribute("aria-current", "page");
+        positionNavIndicator(navJobsBtn);
+        if (restoreFocus) navCitiesBtn.focus();
+      }
+
+      // Sheet drag-to-dismiss (Pointer Events on handle/header)
+      let dragStartY = 0;
+      let dragCurrentY = 0;
+      let dragStartTime = 0;
+      let isDraggingSheet = false;
+
+      sheetDragZone.addEventListener("pointerdown", (e) => {
+        if (citySheet.hidden || window.innerWidth > 720) return;
+        isDraggingSheet = true;
+        dragStartY = e.clientY;
+        dragCurrentY = 0;
+        dragStartTime = performance.now();
+        citySheet.style.transition = "none";
+        try { sheetDragZone.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      sheetDragZone.addEventListener("pointermove", (e) => {
+        if (!isDraggingSheet) return;
+        const dy = Math.max(0, e.clientY - dragStartY);
+        dragCurrentY = dy;
+        citySheet.style.transform = "translateY(" + dy + "px)";
+      });
+
+      function endSheetDrag(e) {
+        if (!isDraggingSheet) return;
+        isDraggingSheet = false;
+        citySheet.style.transition = "";
+        const elapsed = Math.max(1, performance.now() - dragStartTime);
+        const velocity = dragCurrentY / elapsed;
+        const threshold = citySheet.getBoundingClientRect().height * 0.3;
+        if (dragCurrentY > threshold || velocity > 0.5) {
+          closeSheet(true);
+        } else {
+          citySheet.style.transform = "";
+        }
+      }
+
+      sheetDragZone.addEventListener("pointerup", endSheetDrag);
+      sheetDragZone.addEventListener("pointercancel", endSheetDrag);
+
+      function render() {
+        renderFilterChip();
+
+        if (!hasFeed) {
+          updateStatus(0);
+          feedEl.replaceChildren();
+          emptyMsgEl.textContent = "Could not load the job feed. Run python build_feed.py to generate feed.js.";
+          clearFiltersBtn.hidden = true;
+          emptyEl.hidden = false;
+          return;
+        }
+
+        clearFiltersBtn.hidden = false;
+        emptyMsgEl.textContent = "No fresher posts match these filters";
+
+        const words = tokenize(searchQuery);
+        lastSearchMatches = jobs.filter((j) => matchesWords(j, words));
+
+        const visible = selectedCity
+          ? lastSearchMatches.filter((j) => j.city === selectedCity)
+          : lastSearchMatches;
+
+        updateStatus(visible.length);
+
+        if (visible.length === 0) {
+          feedEl.replaceChildren();
+          emptyEl.hidden = false;
+        } else {
+          emptyEl.hidden = true;
+          const frag = document.createDocumentFragment();
+          for (const j of visible) {
+            const card = createCard(j, words);
+            frag.append(card);
+          }
+          feedEl.replaceChildren(frag);
+          if (cardObserver) {
+            for (const card of feedEl.children) {
+              cardObserver.observe(card);
+            }
+          } else {
+            for (const card of feedEl.children) {
+              card.classList.remove("card--pending");
+              card.classList.add("card--visible");
+            }
+          }
+        }
+
+        if (!citySheet.hidden) {
+          renderSheetOptions();
+        }
+      }
+
+      function renderSkeleton() {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 4; i++) {
+          const li = document.createElement("li");
+          li.className = "skeleton-card";
+          li.setAttribute("aria-hidden", "true");
+          const b1 = document.createElement("div");
+          b1.className = "skeleton-bar skeleton-bar--title";
+          const b2 = document.createElement("div");
+          b2.className = "skeleton-bar skeleton-bar--sub";
+          const pills = document.createElement("div");
+          pills.className = "skeleton-pills";
+          const p1 = document.createElement("div");
+          p1.className = "skeleton-bar skeleton-bar--pill";
+          const p2 = document.createElement("div");
+          p2.className = "skeleton-bar skeleton-bar--pill";
+          pills.append(p1, p2);
+          li.append(b1, b2, pills);
+          frag.append(li);
+        }
+        feedEl.replaceChildren(frag);
+      }
+
+      // Scroll-linked collapsing header, progress bar, and nav auto-hide (single rAF)
+      let lastScrollY = window.scrollY || 0;
+      let scrollRaf = 0;
+
+      function onScrollFrame() {
+        scrollRaf = 0;
+        const y = window.scrollY || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
+
+        const collapse = isReducedMotion() ? 0 : Math.min(1, Math.max(0, y / 72));
+        topBar.style.setProperty("--collapse", collapse.toFixed(3));
+
+        if (!isReducedMotion() && citySheet.hidden && document.activeElement !== searchInput) {
+          const delta = y - lastScrollY;
+          const nearTop = y <= 40;
+          const nearBottom = docHeight > 0 && y >= docHeight - 60;
+          if (nearTop || nearBottom || delta < -4) {
+            bottomNav.classList.remove("bottom-nav--hidden");
+          } else if (delta > 6 && y > 80) {
+            bottomNav.classList.add("bottom-nav--hidden");
+          }
+        } else {
+          bottomNav.classList.remove("bottom-nav--hidden");
+        }
+        lastScrollY = y;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!scrollRaf) {
+          scrollRaf = requestAnimationFrame(onScrollFrame);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => positionNavIndicator(activeNavBtn), { passive: true });
+
+      searchInput.addEventListener("input", () => {
+        clearSearchBtn.hidden = searchInput.value.length === 0;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          searchQuery = searchInput.value;
+          syncUrl();
+          render();
+        }, 120);
+      });
+
+      searchInput.addEventListener("focus", () => {
+        bottomNav.classList.remove("bottom-nav--hidden");
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        haptic();
+        clearTimeout(debounceTimer);
+        searchInput.value = "";
+        searchQuery = "";
+        clearSearchBtn.hidden = true;
+        syncUrl();
+        render();
+        searchInput.focus();
+      });
+
+      clearFiltersBtn.addEventListener("click", () => {
+        haptic();
+        clearTimeout(debounceTimer);
+        searchInput.value = "";
+        searchQuery = "";
+        selectedCity = "";
+        clearSearchBtn.hidden = true;
+        syncUrl();
+        render();
+      });
+
+      navJobsBtn.addEventListener("click", () => {
+        haptic();
+        popNavIcon(navJobsBtn);
+        closeSheet(false);
+        positionNavIndicator(navJobsBtn);
+        window.scrollTo({ top: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
+      });
+
+      navSearchBtn.addEventListener("click", () => {
+        haptic();
+        popNavIcon(navSearchBtn);
+        closeSheet(false);
+        positionNavIndicator(navSearchBtn);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        searchInput.focus();
+      });
+
+      navCitiesBtn.addEventListener("click", () => {
+        if (citySheet.hidden) {
+          openSheet();
+        } else {
+          closeSheet(true);
+        }
+      });
+
+      navThemeBtn.addEventListener("click", toggleThemeWithReveal);
+
+      sheetScrim.addEventListener("click", () => closeSheet(true));
+
+      document.addEventListener("keydown", (e) => {
+        if (citySheet.hidden) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeSheet(true);
+          return;
+        }
+        if (e.key === "Tab") {
+          const focusables = Array.from(citySheet.querySelectorAll("button:not([disabled])"));
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+      readUrlState();
+      positionNavIndicator(navJobsBtn);
+
+      if (hasFeed && !isReducedMotion()) {
+        updateStatus(selectedCity ? jobs.filter((j) => matchesWords(j, tokenize(searchQuery)) && j.city === selectedCity).length : jobs.filter((j) => matchesWords(j, tokenize(searchQuery))).length);
+        renderFilterChip();
+        renderSkeleton();
+        setTimeout(render, 350);
+      } else {
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
